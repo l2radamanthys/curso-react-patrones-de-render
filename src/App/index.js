@@ -15,21 +15,26 @@ import { EmptySearchTodos } from "../EmptySearchTodos";
 import { ChangeAlert } from "../ChangeAlert";
 
 function App() {
+  const { state, stateUpdaters } = useTodos();
+
   const {
-    openModal,
-    setOpenModal,
-    completedTodos,
-    totalTodos,
-    searchValue,
-    setSearchValue,
-    loading,
     error,
+    loading,
     searchedTodos,
+    totalTodos,
+    completedTodos,
+    openModal,
+    searchValue,
+  } = state;
+
+  const {
+    setOpenModal,
+    addTodo,
     completeTodo,
     deleteTodo,
-    addTodo,
+    setSearchValue,
     sincronizeTodos,
-  } = useTodos();
+  } = stateUpdaters;
 
   return (
     <React.Fragment>
