@@ -1,23 +1,26 @@
 import React from "react";
-import './TodoForm.css'
+import "./TodoForm.css";
+import { useNavigate } from "react-router-dom";
 
-function TodoForm({ addTodo, setOpenModal }) {
-  const [newTodoValue, setNewTodoValue] = React.useState('');
+function TodoForm(props) {
+  const navigate = useNavigate();
+  const [newTodoValue, setNewTodoValue] = React.useState("");
   const [formError, setFormError] = React.useState(false);
   const todoTextInput = React.useRef(null);
 
   const onSubmit = (event) => {
     event !== null && event.preventDefault();
     if (newTodoValue.length > 5) {
-      addTodo(newTodoValue);
-      setOpenModal(false);
+      props.submitEvent(newTodoValue);
+      navigate("/");
     } else {
       setFormError(true);
     }
   };
 
   const onCancel = () => {
-    setOpenModal(false);
+    setNewTodoValue("");
+    navigate("/");
   };
 
   const onChange = (event) => {
@@ -29,7 +32,7 @@ function TodoForm({ addTodo, setOpenModal }) {
   };
 
   const onKeyDown = (event) => {
-    if (event.key === 'Enter') {
+    if (event.key === "Enter") {
       onSubmit(null);
     }
   };
@@ -40,11 +43,11 @@ function TodoForm({ addTodo, setOpenModal }) {
     }
   }, []);
 
-  return(
+  return (
     <form onSubmit={onSubmit}>
-      <label>Add new Task</label>
+      <label>{props.label}</label>
       <textarea
-        placeholder="Task name"
+        placeholder={props.placeholder}
         ref={todoTextInput}
         value={newTodoValue}
         onChange={onChange}
@@ -56,16 +59,19 @@ function TodoForm({ addTodo, setOpenModal }) {
           type="button"
           onClick={onCancel}
           className="TodoForm-button TodoForm-button--cancel"
-        >Cancel</button>
-        <button
-          type="submit"
-          className="TodoForm-button TodoForm-button--add"
-        >Add</button>
+        >
+          Cancel
+        </button>
+        <button type="submit" className="TodoForm-button TodoForm-button--add">
+          {props.submitText}
+        </button>
       </div>
 
-      {formError && <div className="TodoForm-formError"> Task name is not valid.</div>}
+      {formError && (
+        <div className="TodoForm-formError"> Task name is not valid.</div>
+      )}
     </form>
-  )
+  );
 }
 
 export { TodoForm };

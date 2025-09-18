@@ -4,7 +4,6 @@ import { TodoSearch } from "../../ui/TodoSearch";
 import { TodoList } from "../../ui/TodoList";
 import { CreateTodoButton } from "../../ui/CreateTodoButton";
 import { Modal } from "../../ui/Modal";
-import { TodoForm } from "../../ui/TodoForm";
 import { TodoHeader } from "../../ui/TodoHeader";
 import { TodoItem } from "../../ui/TodoItem";
 import { TodosLoading } from "../../ui/TodosLoading";
@@ -16,8 +15,8 @@ import { ChangeAlert } from "../../ui/ChangeAlert";
 import { useNavigate } from "react-router-dom";
 
 function HomePage() {
-  const { state, stateUpdaters } = useTodos();
   const navigate = useNavigate();
+  const { state, stateUpdaters } = useTodos();
 
   const {
     error,
@@ -25,12 +24,12 @@ function HomePage() {
     searchedTodos,
     totalTodos,
     completedTodos,
-    openModal,
+    // openModal,
     searchValue,
   } = state;
 
   const {
-    setOpenModal,
+    // setOpenModal,
     addTodo,
     completeTodo,
     deleteTodo,
@@ -74,13 +73,16 @@ function HomePage() {
           />
         )}
       </TodoList>
-      <CreateTodoButton setOpenModal={setOpenModal} />
+      <CreateTodoButton
+        onClick={() => navigate("/new")}
+        // setOpenModal={setOpenModal}
+      />
 
-      {openModal && (
+      {/* {openModal && (
         <Modal>
           <TodoForm addTodo={addTodo} setOpenModal={setOpenModal} />
         </Modal>
-      )}
+      )} */}
 
       <ChangeAlert sincroinze={sincronizeTodos} />
     </React.Fragment>

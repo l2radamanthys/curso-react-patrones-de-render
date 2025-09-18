@@ -1,7 +1,15 @@
 import React from "react";
+import { TodoForm } from "../../ui/TodoForm";
 
-function NewTodoPage() {
-  return <p>Nuevo ToDo</p>;
+function NewTodoPage({ addTodo }) {
+  return (
+    <TodoForm
+      label="Add new Task"
+      placeholder="task name"
+      submitText="Add"
+      submitEvent={() => console.log("llamar a add todo")}
+    />
+  );
 }
 
 export { NewTodoPage };

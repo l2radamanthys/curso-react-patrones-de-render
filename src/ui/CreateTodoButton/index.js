@@ -1,13 +1,10 @@
-import './CreateTodoButton.css';
+import "./CreateTodoButton.css";
 
-function CreateTodoButton({ setOpenModal }) {
+function CreateTodoButton({ onClick }) {
   return (
-    <button
-      className="CreateTodoButton"
-      onClick={
-        () => {setOpenModal(state => !state)}
-      }
-    >Add Task</button>
+    <button className="CreateTodoButton" onClick={onClick}>
+      Add Task
+    </button>
   );
 }
 
