@@ -12,30 +12,22 @@ import { TodosError } from "../../ui/TodosError";
 import { useTodos } from "../useTodos";
 import { EmptySearchTodos } from "../../ui/EmptySearchTodos";
 import { ChangeAlert } from "../../ui/ChangeAlert";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 function HomePage() {
   const navigate = useNavigate();
   const { state, stateUpdaters } = useTodos();
-
   const {
     error,
     loading,
     searchedTodos,
     totalTodos,
     completedTodos,
-    // openModal,
     searchValue,
   } = state;
 
-  const {
-    // setOpenModal,
-    addTodo,
-    completeTodo,
-    deleteTodo,
-    setSearchValue,
-    sincronizeTodos,
-  } = stateUpdaters;
+  const { addTodo, completeTodo, deleteTodo, setSearchValue, sincronizeTodos } =
+    stateUpdaters;
 
   return (
     <React.Fragment>
