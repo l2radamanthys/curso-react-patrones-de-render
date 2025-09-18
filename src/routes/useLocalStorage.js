@@ -25,7 +25,7 @@ function useLocalStorage(itemName, initialValue) {
         setLoading(false);
         setError(true);
       }
-    }, 2000);
+    }, 3000);
   }, [sincronizedItem]);
 
   const saveItem = (newItems) => {
@@ -33,7 +33,8 @@ function useLocalStorage(itemName, initialValue) {
     setItem(newItems);
   };
 
-  const sincronizeItem = () => {  //mas que sincronize forzar reloading
+  const sincronizeItem = () => {
+    //mas que sincronize forzar reloading
     setLoading(true);
     setSincroizedItem(false);
   };
@@ -43,7 +44,7 @@ function useLocalStorage(itemName, initialValue) {
     saveItem,
     loading,
     error,
-    sincronizeItem
+    sincronizeItem,
   };
 }
 

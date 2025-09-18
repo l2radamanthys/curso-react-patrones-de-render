@@ -20,6 +20,10 @@ function useTodos() {
     return todoText.includes(searchText);
   });
 
+  const getTodo = (todoId) => {
+    return todos.find((todo) => todo.id === todoId);
+  };
+
   const completeTodo = (todoId) => {
     const newTodos = [...todos];
     const todoIndex = newTodos.findIndex((todo) => todo.id === todoId);
@@ -59,6 +63,7 @@ function useTodos() {
     completedTodos,
     searchValue,
     searchedTodos,
+    getTodo,
   };
 
   const stateUpdaters = {
