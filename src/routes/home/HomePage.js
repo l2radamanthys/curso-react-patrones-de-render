@@ -73,16 +73,7 @@ function HomePage() {
           />
         )}
       </TodoList>
-      <CreateTodoButton
-        onClick={() => navigate("/new")}
-        // setOpenModal={setOpenModal}
-      />
-
-      {/* {openModal && (
-        <Modal>
-          <TodoForm addTodo={addTodo} setOpenModal={setOpenModal} />
-        </Modal>
-      )} */}
+      <CreateTodoButton onClick={() => navigate("/new")} />
 
       <ChangeAlert sincroinze={sincronizeTodos} />
     </React.Fragment>

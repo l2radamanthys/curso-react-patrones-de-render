@@ -1,15 +1,19 @@
 import React from "react";
 import { TodoForm } from "../../ui/TodoForm";
 import { useParams } from "react-router-dom";
+import { useTodos } from "../useTodos";
 
 function EditTodoPage() {
-  const { id } = useParams();
+  const params = useParams();
+  const todoId = Number(params.id);
+  const { stateUpdaters } = useTodos();
+  const { updateTodo } = stateUpdaters;
   return (
     <TodoForm
       label="Edit Task"
       placeholder="task name"
       submitText="Edit"
-      submitEvent={() => console.log("llamar a updateTodo")}
+      submitEvent={(newText) => updateTodo(todoId, newText)}
     />
   );
 }

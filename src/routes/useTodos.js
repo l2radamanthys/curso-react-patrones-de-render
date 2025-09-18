@@ -10,7 +10,6 @@ function useTodos() {
     sincronizeItem: sincronizeTodos,
   } = useLocalStorage("TODOS_V2", []);
   const [searchValue, setSearchValue] = React.useState("");
-  const [openModal, setOpenModal] = React.useState(false);
 
   const completedTodos = todos.filter((todo) => !!todo.completed).length;
   const totalTodos = todos.length;
@@ -28,7 +27,12 @@ function useTodos() {
     saveTodos(newTodos);
   };
 
-  const updateTodo = (todoId, text) => {};
+  const updateTodo = (todoId, newText) => {
+    const newTodos = [...todos];
+    const todoIndex = newTodos.findIndex((todo) => todo.id === todoId);
+    newTodos[todoIndex].text = newText;
+    saveTodos(newTodos);
+  };
 
   const deleteTodo = (todoId) => {
     const newTodos = [...todos];
@@ -55,15 +59,14 @@ function useTodos() {
     completedTodos,
     searchValue,
     searchedTodos,
-    openModal,
   };
 
   const stateUpdaters = {
     setSearchValue,
     addTodo,
+    updateTodo,
     completeTodo,
     deleteTodo,
-    setOpenModal,
     sincronizeTodos,
   };
 

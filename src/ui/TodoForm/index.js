@@ -8,6 +8,10 @@ function TodoForm(props) {
   const [formError, setFormError] = React.useState(false);
   const todoTextInput = React.useRef(null);
 
+  // React.useEffect(() => {
+  //   setNewTodoValue(props.todoText);
+  // }, []);
+
   const onSubmit = (event) => {
     event !== null && event.preventDefault();
     if (newTodoValue.length > 5) {
@@ -33,7 +37,7 @@ function TodoForm(props) {
 
   const onKeyDown = (event) => {
     if (event.key === "Enter") {
-      onSubmit(null);
+      onSubmit(newTodoValue);
     }
   };
 
