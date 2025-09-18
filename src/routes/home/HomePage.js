@@ -13,9 +13,11 @@ import { TodosError } from "../../ui/TodosError";
 import { useTodos } from "../useTodos";
 import { EmptySearchTodos } from "../../ui/EmptySearchTodos";
 import { ChangeAlert } from "../../ui/ChangeAlert";
+import { useNavigate } from "react-router-dom";
 
 function HomePage() {
   const { state, stateUpdaters } = useTodos();
+  const navigate = useNavigate();
 
   const {
     error,
@@ -35,6 +37,10 @@ function HomePage() {
     setSearchValue,
     sincronizeTodos,
   } = stateUpdaters;
+
+  const editTodo = (todoId) => {
+    navigate(`/edit:${todoId}`);
+  };
 
   return (
     <React.Fragment>
@@ -62,6 +68,7 @@ function HomePage() {
             key={todo.text}
             text={todo.text}
             completed={todo.completed}
+            onEdit={() => editTodo(todo.text)}
             onComplete={() => completeTodo(todo.text)}
             onDelete={() => deleteTodo(todo.text)}
           />

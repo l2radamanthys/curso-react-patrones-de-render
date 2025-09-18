@@ -1,24 +1,28 @@
-
 .Icon-container {
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
   height: 48px;
-  width: 48px;
+  width: 72px;
   font-size: 24px;
   font-weight: bold;
   /* background-color: #CCC; */
 }
 
-.Icon-container-check {
-  position: absolute;
-  right: 48px;
-}
-
 .Icon-container-delete {
   position: absolute;
-  right: 12px;
+  right: 0px;
+}
+
+.Icon-container-check {
+  position: absolute;
+  right: 42px;
+}
+
+.Icon-container-edit {
+  position: absolute;
+  right: 84px;
 }
 
 .Icon-svg {
@@ -26,10 +30,17 @@
   height: 18px;
 }
 
-.Icon-container-check--active, .Icon-container-check:hover .Icon-svg {
+.Icon-container-edit--active,
+.Icon-container-edit:hover .Icon-svg {
+  fill: cadetblue;
+}
+
+.Icon-container-check--active,
+.Icon-container-check:hover .Icon-svg {
   fill: green;
 }
 
-.Icon-container-delete:hover, .Icon-container-delete:hover .Icon-svg {
-  fill: crimson;;
+.Icon-container-delete:hover,
+.Icon-container-delete:hover .Icon-svg {
+  fill: crimson;
 }
