@@ -8,7 +8,7 @@ function useTodos() {
     loading,
     error,
     sincronizeItem: sincronizeTodos,
-  } = useLocalStorage("TODOS_V1", []);
+  } = useLocalStorage("TODOS_V2", []);
   const [searchValue, setSearchValue] = React.useState("");
   const [openModal, setOpenModal] = React.useState(false);
 
@@ -21,23 +21,27 @@ function useTodos() {
     return todoText.includes(searchText);
   });
 
-  const completeTodo = (text) => {
+  const completeTodo = (todoId) => {
     const newTodos = [...todos];
-    const todoIndex = newTodos.findIndex((todo) => todo.text === text);
+    const todoIndex = newTodos.findIndex((todo) => todo.id === todoId);
     newTodos[todoIndex].completed = !newTodos[todoIndex].completed;
     saveTodos(newTodos);
   };
 
-  const deleteTodo = (text) => {
+  const updateTodo = (todoId, text) => {};
+
+  const deleteTodo = (todoId) => {
     const newTodos = [...todos];
-    const todoIndex = newTodos.findIndex((todo) => todo.text === text);
+    const todoIndex = newTodos.findIndex((todo) => todo.id === todoId);
     newTodos.splice(todoIndex, 1);
     saveTodos(newTodos);
   };
 
   const addTodo = (text) => {
+    const id = newTodoId(todos);
     const newTodos = [...todos];
     newTodos.push({
+      id,
       text,
       completed: false,
     });
@@ -64,6 +68,12 @@ function useTodos() {
   };
 
   return { state, stateUpdaters };
+}
+
+function newTodoId(todoList) {
+  const idList = todoList.map((todo) => todo.id);
+  const idMax = Math.max(...idList);
+  return idMax ? idMax + 1 : 1;
 }
 
 export { useTodos };

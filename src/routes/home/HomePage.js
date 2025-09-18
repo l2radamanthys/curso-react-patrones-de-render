@@ -39,7 +39,7 @@ function HomePage() {
   } = stateUpdaters;
 
   const editTodo = (todoId) => {
-    navigate(`/edit:${todoId}`);
+    navigate(`/edit/${todoId}`);
   };
 
   return (
@@ -68,9 +68,9 @@ function HomePage() {
             key={todo.text}
             text={todo.text}
             completed={todo.completed}
-            onEdit={() => editTodo(todo.text)}
-            onComplete={() => completeTodo(todo.text)}
-            onDelete={() => deleteTodo(todo.text)}
+            onEdit={() => editTodo(todo.id)}
+            onComplete={() => completeTodo(todo.id)}
+            onDelete={() => deleteTodo(todo.id)}
           />
         )}
       </TodoList>
