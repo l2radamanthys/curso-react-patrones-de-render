@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/curso-react-patrones-de-render/static/css/main.b57c1ce2.css",
+    "main.js": "/curso-react-patrones-de-render/static/js/main.e82bf8f1.js",
+    "index.html": "/curso-react-patrones-de-render/index.html",
+    "static/media/edit.svg": "/curso-react-patrones-de-render/static/media/edit.26b5679592bd199d806efaca38aa232f.svg",
+    "static/media/delete.svg": "/curso-react-patrones-de-render/static/media/delete.950bd406423f972629c6e325b1acf526.svg",
+    "static/media/check.svg": "/curso-react-patrones-de-render/static/media/check.a86e3e48b3e429164f33cbe04363da39.svg",
+    "main.b57c1ce2.css.map": "/curso-react-patrones-de-render/static/css/main.b57c1ce2.css.map",
+    "main.e82bf8f1.js.map": "/curso-react-patrones-de-render/static/js/main.e82bf8f1.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b57c1ce2.css",
+    "static/js/main.e82bf8f1.js"
+  ]
+}
